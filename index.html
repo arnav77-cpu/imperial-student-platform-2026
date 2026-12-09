@@ -14,7 +14,7 @@
 <section id="app" class="hidden"><aside class="sidebar"><div class="brand"><div class="seal">I</div> IMPERIAL</div><div class="eyebrow" style="margin:0 10px 10px">Your command centre</div><nav class="nav"><button class="active" data-view="home">◈ &nbsp; Overview</button><button data-view="goalmap">⌁ &nbsp; Goal Map</button><button data-view="pika">✧ &nbsp; PIKA</button><button data-view="sound">♫ &nbsp; IMPERIAL SOUND</button><button data-view="guilds">♜ &nbsp; Guilds</button><button data-view="missions">✦ &nbsp; Missions</button></nav><div class="sidefoot">BUILD YOUR PATH.<br>OWN YOUR FUTURE.<br><span style="color:var(--gold)">IMPERIAL / PREVIEW</span></div></aside><main class="main"><div class="top"><div class="eyebrow">STUDENT OPERATING SYSTEM / INDIA</div><div class="avatar" id="userTag">STUDENT SPACE</div></div>
 <section id="home" class="view active"><div class="hero"><div class="eyebrow">Welcome to your next chapter</div><h1 id="welcome">Your future.<br><span>Your move.</span></h1><p class="lead">Your academic command centre is ready. Start with your personal roadmap, then turn it into daily action.</p><button class="btn" onclick="showView('goalmap')">VIEW MY GOAL MAP ↗</button></div><div class="grid"><div class="card s4"><div class="eyebrow">Current guild</div><div class="metric">PENDING</div><p class="muted">PIKA will assess your starting point over your first seven days.</p></div><div class="card s4"><div class="eyebrow">Experience</div><div class="metric"><span id="xp">0</span> XP</div><p class="muted">Earn XP by completing missions.</p></div><div class="card s4"><div class="eyebrow">Your focus</div><div class="metric" id="goalMetric">Set goal</div><p class="muted">Your chosen academic direction.</p></div><div class="card s8"><div class="row"><div><div class="eyebrow">Today's missions</div><h2>Make progress visible.</h2></div><span class="pill">DAILY BRIEFING</span></div><div id="homeTasks"></div><div class="bar"><i id="progress"></i></div><p class="muted" id="taskCount">0 missions complete</p></div><div class="card s4"><div class="eyebrow">Your principle</div><h2>Earn the next level.</h2><p class="muted">Mastery over shortcuts. Consistency over excuses. Improvement over comparison.</p></div></div></section>
 <section id="goalmap" class="view"><div class="eyebrow">PIKA / Personal roadmap</div><h1>Your goal.<br><span>Your map.</span></h1><p class="lead" id="mapIntro">Your roadmap is built from the information you shared.</p><div class="grid"><div class="card s6"><h2>Your starting point</h2><div id="profileSummary" class="muted"></div><button class="btn outline" onclick="showView('pika')">UPDATE WITH PIKA</button></div><div class="card s6"><h2>Your roadmap</h2><div id="roadmap"></div></div></div></section>
-<section id="pika" class="view"><div class="eyebrow">PIKA / Study tutor & coach</div><h1>Ask. Learn.<br><span>Level up.</span></h1><p class="lead">PIKA's welcome and onboarding are active in this preview. Live AI tutoring will be connected separately.</p><div class="card" style="max-width:780px"><div class="pika-head"><div class="pika-orb">✧</div><div><b>PIKA</b><div class="muted">Your academic companion · Preview</div></div></div><div class="chat" id="chat"><div class="bubble">Hey, I'm PIKA. I've got your starting profile. Tell me what subject or topic you want to work on next.</div></div><div class="chatbar"><input id="chatInput" placeholder="Ask PIKA something..." onkeydown="if(event.key==='Enter')sendChat()"><button class="btn" onclick="sendChat()">SEND</button></div><p class="fine">This is a scripted preview, not a live AI response yet.</p></div></section>
+<section id="pika" class="view"><div class="eyebrow">PIKA / Study tutor & coach</div><h1>Ask. Learn.<br><span>Level up.</span></h1><p class="lead">Talk naturally with PIKA about your day, your studies, or whatever is on your mind.</p><div class="card" style="max-width:780px"><div class="pika-head"><div class="pika-orb">✧</div><div><b>PIKA</b><div class="muted">Your IMPERIAL companion · Online when connected</div></div></div><div class="chat" id="chat"><div class="bubble">Hey, I'm PIKA. I've got your starting profile. Tell me what subject or topic you want to work on next.</div></div><div class="chatbar"><input id="chatInput" placeholder="Ask PIKA something..." onkeydown="if(event.key==='Enter')sendChat()"><button class="btn" onclick="sendChat()">SEND</button></div><p class="fine" id="pikaStatus">PIKA connects through your secure IMPERIAL backend.</p></div></section>
 <section id="sound" class="view"><div class="eyebrow">IMPERIAL SOUND / Focus environment</div><h1>Find your <span>focus.</span></h1><p class="lead">Choose the atmosphere for your next study session. Music playback will be activated when licensed audio is connected.</p><div class="grid"><div class="card s6"><div class="track"><div><b>DEEP FOCUS</b><div class="muted">Minimal, distraction-free</div></div><button onclick="selectTrack(this)">SELECT</button></div><div class="track"><div><b>LO-FI STUDY</b><div class="muted">Steady study atmosphere</div></div><button onclick="selectTrack(this)">SELECT</button></div><div class="track"><div><b>LIBRARY MODE</b><div class="muted">Quiet ambient room</div></div><button onclick="selectTrack(this)">SELECT</button></div><div class="track"><div><b>POWER MODE</b><div class="muted">High-energy focus</div></div><button onclick="selectTrack(this)">SELECT</button></div></div><div class="card s6"><div class="eyebrow">Now selected</div><h2 id="nowPlaying">Choose a focus mode</h2><div style="font-size:48px;color:var(--gold);margin:20px 0">♫</div><div class="bar"><i style="width:0"></i></div><div class="row"><span class="muted">Audio player</span><span class="pill">AUDIO COMING SOON</span></div></div></div></section>
 <section id="guilds" class="view"><div class="eyebrow">The progression system</div><h1>Four guilds.<br><span>One standard.</span></h1><p class="lead">Guilds are readiness tiers, not class groups. First-week assessment informs your starting placement.</p><div class="guilds"><div class="guild"><small>GUILD I</small><strong>NOVICE</strong><p class="muted">Build foundations and clear backlogs.</p></div><div class="guild"><small>GUILD II</small><strong>VANGUARD</strong><p class="muted">Build consistency and stronger understanding.</p></div><div class="guild"><small>GUILD III</small><strong>SOVEREIGN</strong><p class="muted">Demonstrate advanced mastery and accuracy.</p></div><div class="guild"><small>GUILD IV</small><strong>IMPERIAL</strong><p class="muted">Sustained, exceptional academic mastery.</p></div></div><p class="muted">Advancement considers chapter mastery, backlog clearance, assessment performance, consistency and improvement. No pay-to-win.</p></section>
 <section id="missions" class="view"><div class="eyebrow">Execution / Missions</div><h1>Make it <span>count.</span></h1><p class="lead">Complete the actions below to earn demo XP.</p><div class="card" style="max-width:700px" id="missionList"></div></section>
@@ -29,6 +29,42 @@ function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.t
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showView(b.dataset.view));
 function updateTasks(){let boxes=[...document.querySelectorAll('#homeTasks input')],n=boxes.filter(x=>x.checked).length;xp=n*20;$('xp').textContent=xp;$('progress').style.width=(n/3*100)+'%';$('taskCount').textContent=n+' of 3 missions complete';boxes.forEach(x=>x.closest('.task').classList.toggle('done',x.checked));document.querySelectorAll('#missionList input').forEach((x,i)=>x.checked=boxes[i].checked)}
 function selectTrack(btn){document.querySelectorAll('.track').forEach(x=>x.classList.remove('selected'));let t=btn.closest('.track');t.classList.add('selected');$('nowPlaying').textContent=t.querySelector('b').textContent;document.querySelectorAll('.track button').forEach(x=>x.textContent='SELECT');btn.textContent='SELECTED'}
-function sendChat(){let v=$('chatInput').value.trim();if(!v)return;$('chat').innerHTML+='<div class="bubble me">'+esc(v)+'</div><div class="bubble">I can help organise that into a study task in this preview. Live AI explanations and personalised answers will be enabled when the PIKA AI service is connected.</div>';$('chatInput').value='';$('chat').scrollTop=$('chat').scrollHeight}
+let pikaHistory=[];
+async function sendChat(){
+  const input=$('chatInput');
+  const v=input.value.trim();
+  if(!v)return;
+  input.value='';
+  input.disabled=true;
+  const sendButton=document.querySelector('.chatbar .btn');
+  if(sendButton)sendButton.disabled=true;
+  $('chat').innerHTML+='<div class="bubble me">'+esc(v)+'</div><div class="bubble" id="pikaThinking">PIKA is thinking…</div>';
+  $('chat').scrollTop=$('chat').scrollHeight;
+  try{
+    const response=await fetch('/api/chat',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({message:v,history:pikaHistory})
+    });
+    const data=await response.json();
+    const thinking=$('pikaThinking');
+    if(!response.ok)throw new Error(data.error||'PIKA could not reply.');
+    const reply=typeof data.reply==='string'?data.reply:'I couldn't form a reply. Try again!';
+    thinking.textContent=reply;
+    thinking.removeAttribute('id');
+    pikaHistory.push({role:'user',content:v},{role:'assistant',content:reply});
+    pikaHistory=pikaHistory.slice(-20);
+    $('pikaStatus').textContent='Connected to PIKA AI.';
+  }catch(error){
+    const thinking=$('pikaThinking');
+    if(thinking)thinking.textContent='I couldn’t connect just now. Check that the Vercel deployment includes api/chat.js and that OPENAI_API_KEY is set, then try again.';
+    if($('pikaStatus'))$('pikaStatus').textContent='Connection issue — check the backend deployment.';
+  }finally{
+    input.disabled=false;
+    if(sendButton)sendButton.disabled=false;
+    input.focus();
+    $('chat').scrollTop=$('chat').scrollHeight;
+  }
+}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 </script></body></html>
