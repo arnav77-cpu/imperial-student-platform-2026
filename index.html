@@ -23,7 +23,7 @@
 let mode='login',profile={},xp=0;const $=id=>document.getElementById(id);
 function setMode(m){mode=m;$('loginTab').classList.toggle('active',m==='login');$('signupTab').classList.toggle('active',m==='signup');$('nameField').style.display=m==='signup'?'grid':'none';$('authTitle').textContent=m==='signup'?'Create your space.':'Enter IMPERIAL.';$('authButton').textContent=m==='signup'?'CREATE MY SPACE ↗':'ENTER IMPERIAL ↗'}
 function enterApp(){profile.name=$('name').value.trim()||'Student';profile.email=$('email').value; $('auth').classList.add('hidden');$('onboard').classList.remove('hidden')}
-const reply=typeof data.reply==='string'?data.reply:'I could not form a reply. Try again!';
+
 function step(n,t,d){return '<div class="task"><span class="pill">'+n+'</span><div><b>'+t+'</b><div class="muted">'+d+'</div></div></div>'}
 function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===v));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===v))}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showView(b.dataset.view));
