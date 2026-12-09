@@ -49,7 +49,7 @@ async function sendChat(){
     const data=await response.json();
     const thinking=$('pikaThinking');
     if(!response.ok)throw new Error(data.error||'PIKA could not reply.');
-    const reply=typeof data.reply==='string'?data.reply:'I could not form a reply. Try again!';
+
     thinking.textContent=reply;
     thinking.removeAttribute('id');
     pikaHistory.push({role:'user',content:v},{role:'assistant',content:reply});
